@@ -13,8 +13,10 @@ public class RazorPaypaymentServiceImpl implements  PaymentService{
     private RazorpayClient razorpayClient;
 
     public RazorPaypaymentServiceImpl(RazorpayClient razorpayClient){
+
         this.razorpayClient = razorpayClient;
     }
+
     @Override
     public String doPayment(String email, String phone, Long amount, String orderId) throws RuntimeException {
         try {

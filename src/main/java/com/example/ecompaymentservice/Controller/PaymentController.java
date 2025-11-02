@@ -17,7 +17,7 @@ public class PaymentController {
    private PaymentGatewaySelectionStategy paymentGatewaySelectionStategy;
 
    public PaymentController(@Qualifier("razorpay") PaymentService razorpayPaymentService,
-                            @Qualifier("stirpe") PaymentService stripePaymentService,
+                            @Qualifier("stripe") PaymentService stripePaymentService,
                             PaymentGatewaySelectionStategy paymentGatewaySelectionStategy) {
         this.razorpayPaymentService = razorpayPaymentService;
         this.stripePaymentService = stripePaymentService;
@@ -31,7 +31,7 @@ public class PaymentController {
         switch (PaymentGatewayOption) {
             case 1 : return razorpayPaymentService.doPayment(requestdto.getEmail(), requestdto.getPhoneNumber(), requestdto.getAmount(),
                     requestdto.getOrderId());
-            case 2 :  return stripePaymentService.doPayment(requestdto.getEmail(), requestdto.getPhoneNumber(), requestdto.getAmount(),
+            case 2 : return stripePaymentService.doPayment(requestdto.getEmail(), requestdto.getPhoneNumber(), requestdto.getAmount(),
                     requestdto.getOrderId());
         }
             return null;
